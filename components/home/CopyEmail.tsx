@@ -6,9 +6,11 @@ import { track } from "@/lib/analytics";
 type CopyEmailProps = {
   email: string;
   labels: { copy: string; copied: string; copyAriaLabel: string; copiedAnnouncement: string };
+  // Sent with email_copy when set (e.g. "contact" on /services).
+  location?: string;
 };
 
-export function CopyEmail({ email, labels }: CopyEmailProps) {
+export function CopyEmail({ email, labels, location }: CopyEmailProps) {
   const [copied, setCopied] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
 
@@ -20,7 +22,7 @@ export function CopyEmail({ email, labels }: CopyEmailProps) {
     } catch {
       return;
     }
-    track("email_copy");
+    track("email_copy", location ? { location } : {});
     setCopied(true);
     clearTimeout(timer.current);
     timer.current = setTimeout(() => setCopied(false), 2000);

@@ -14,11 +14,11 @@ function Links({ items, current }: { items: NavItem[]; current: string | null })
   ));
 }
 
-// Marks Work on /work and every /work/[slug] (and Writing, About the same way).
+// Marks Work on /work and every /work/[slug] (and Services, Writing, About the same way).
 function LiveLinks({ items }: { items: NavItem[] }) {
   const pathname = usePathname() ?? "/";
   const rest = pathname.replace(/^\/(en|es)(?=\/|$)/, "");
-  const current = rest.match(/^\/(work|writing|about)(?=\/|$)/)?.[1] ?? null;
+  const current = rest.match(/^\/(work|services|writing|about)(?=\/|$)/)?.[1] ?? null;
   return <Links items={items} current={current} />;
 }
 
