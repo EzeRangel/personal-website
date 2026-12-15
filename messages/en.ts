@@ -307,10 +307,11 @@ export const en = {
     ogTitle: "Your first version, in real users’ hands in weeks.",
     ogLabel: "SERVICES · EN",
     hero: {
-      // Render "first" in Instrument Serif italic. The block cursor goes right after the period.
-      title: { before: "Your ", emphasis: "first", after: " version, in real users’ hands in weeks." },
-      lead: "I build web and mobile apps for founders without a technical team. Fixed price, paid in stages, ready to launch on the web, the App Store or Google Play.",
+      // Render emphasis in Instrument Serif italic. The block cursor goes right after the period.
+      title: { before: "Your first ", emphasis: "web or mobile app", after: ", in real users’ hands in weeks." },
+      lead: "I build it for founders without a technical team: one senior engineer from idea to launch. Fixed price, paid in stages.",
       cta: "Tell me what you want to build",
+      note: "Free 20-minute call · Same-day reply",
       prices: "See prices ↓",
     },
     fit: {

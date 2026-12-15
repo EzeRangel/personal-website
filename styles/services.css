@@ -2,8 +2,10 @@
 
 /* ---------- Hero ---------- */
 .sv-hero { padding-top: var(--space-24); padding-bottom: var(--space-12); display: flex; flex-direction: column; gap: var(--space-8); }
-.sv-hero .er-h1 { max-width: 16ch; font-size: clamp(2.75rem, 6.4vw, 6rem); }
+.sv-hero .er-h1 { max-width: 20ch; font-size: clamp(2.5rem, 5.8vw, 5.5rem); }
 .sv-hero .er-lead { max-width: 48ch; }
+.sv-hero__actions { display: flex; flex-direction: column; gap: var(--space-4); }
+.sv-hero__note { max-width: 48ch; }
 .sv-ctas { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-6); }
 .sv-textlink { display: inline-flex; align-items: center; min-height: 44px; font: 500 16px/1.4 var(--font-sans); color: var(--ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.25em; }
 .sv-textlink:hover { color: var(--accent); text-decoration-thickness: 2px; }

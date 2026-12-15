@@ -28,13 +28,16 @@ export function ServicesHero({ copy }: { copy: Copy["hero"] }) {
           <Cursor variant="serif" />
         </h1>
         <p className="er-lead">{copy.lead}</p>
-        <div className="sv-ctas">
-          <a className="er-btn er-btn--primary" href="#contact" data-track="cta_click" data-track-cta-id="hero_primary" data-track-location="hero">
-            {copy.cta} <span className="er-btn__arrow" aria-hidden="true">→</span>
-          </a>
-          <a className="sv-textlink" href="#offers" data-track="cta_click" data-track-cta-id="hero_prices" data-track-location="hero">
-            {copy.prices}
-          </a>
+        <div className="sv-hero__actions">
+          <div className="sv-ctas">
+            <a className="er-btn er-btn--primary" href="#contact" data-track="cta_click" data-track-cta-id="hero_primary" data-track-location="hero">
+              {copy.cta} <span className="er-btn__arrow" aria-hidden="true">→</span>
+            </a>
+            <a className="sv-textlink" href="#offers" data-track="cta_click" data-track-cta-id="hero_prices" data-track-location="hero">
+              {copy.prices}
+            </a>
+          </div>
+          <p className="er-small sv-hero__note">{copy.note}</p>
         </div>
       </section>
     </div>

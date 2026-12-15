@@ -301,9 +301,11 @@ export const es: DeepString<Messages> = {
     ogTitle: "Tu primera versión, en manos de usuarios reales en semanas.",
     ogLabel: "SERVICIOS · ES",
     hero: {
-      title: { before: "Tu ", emphasis: "primera", after: " versión, en manos de usuarios reales en semanas." },
-      lead: "Construyo apps web y móviles para fundadores sin equipo técnico. Precio fijo, pago por etapas y lista para lanzarse en web, App Store o Google Play.",
+      // La énfasis va en itálica Instrument Serif. El cursor de bloque va justo después del punto.
+      title: { before: "Tu primera ", emphasis: "app web o móvil", after: ", en manos de usuarios reales en semanas." },
+      lead: "La construyo para fundadores sin equipo técnico: un ingeniero sénior de la idea al lanzamiento. Precio fijo, pagado por etapas.",
       cta: "Cuéntame qué quieres construir",
+      note: "Llamada gratis de 20 min · Respondo el mismo día",
       prices: "Ver precios ↓",
     },
     fit: {
