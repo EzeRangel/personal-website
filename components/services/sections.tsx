@@ -127,45 +127,6 @@ export function NextStepSection({ locale, copy }: { locale: Locale; copy: Copy["
   );
 }
 
-export function FitSection({ copy }: { copy: Copy["fit"] }) {
-  return (
-    <div className="pg">
-      <section className="pg-sec" id="fit" aria-labelledby="fit-title">
-        <SectionLabel number={2}>{copy.label}</SectionLabel>
-        <div className="sv-intro">
-          <h2 className="er-h2" id="fit-title">
-            {copy.title}
-          </h2>
-        </div>
-        <div className="sv-fit">
-          <div className="sv-fit__col">
-            <h3 className="er-h3">{copy.yes.title}</h3>
-            <ul className="sv-checks">
-              {copy.yes.items.map((item) => (
-                <li key={item}>
-                  <span className="sv-mark" aria-hidden="true" />
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div className="sv-fit__col">
-            <h3 className="er-h3">{copy.no.title}</h3>
-            <ul className="sv-checks sv-checks--no">
-              {copy.no.items.map((item) => (
-                <li key={item}>
-                  <span className="sv-mark sv-mark--no" aria-hidden="true" />
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-      </section>
-    </div>
-  );
-}
-
 export function OffersSection({ locale, copy }: { locale: Locale; copy: Copy["offers"] }) {
   const servicesPath = localePath(locale, "/services");
   return (
@@ -251,89 +212,6 @@ export function OffersSection({ locale, copy }: { locale: Locale; copy: Copy["of
   );
 }
 
-export function CompareSection({ copy }: { copy: Copy["compare"] }) {
-  const { columns } = copy;
-  return (
-    <div className="pg">
-      <section className="pg-sec" id="compare" aria-labelledby="compare-title">
-        <SectionLabel number={3}>{copy.label}</SectionLabel>
-        <div className="sv-intro">
-          <h2 className="er-h2" id="compare-title">
-            {copy.title}
-          </h2>
-          <p className="er-lead">{copy.lead}</p>
-        </div>
-        <table className="sv-table">
-          <caption className="er-sr">{copy.title}</caption>
-          <thead>
-            <tr>
-              <th scope="col">{columns.option}</th>
-              <th scope="col">{columns.get}</th>
-              <th scope="col">{columns.cost}</th>
-            </tr>
-          </thead>
-          <tbody>
-            {[...copy.rows, copy.me].map((row, index) => (
-              <tr key={row.option} className={index === copy.rows.length ? "sv-me" : undefined}>
-                <th scope="row">{row.option}</th>
-                <td data-label={columns.get}>{row.get}</td>
-                <td data-label={columns.cost}>{row.cost}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-        <p className="sv-after" style={{ marginBottom: 0 }}>
-          <a
-            className="sv-textlink"
-            href="#offer-diagnosis"
-            data-track="cta_click"
-            data-track-cta-id="compare_diagnosis_link"
-            data-track-location="compare"
-          >
-            {copy.after}
-          </a>
-        </p>
-      </section>
-    </div>
-  );
-}
-
-// The four steps of the Home, word for word, each tied to its offer.
-const stepOffers = ["offer-diagnosis", "offer-first-version", "offer-launch", "offer-support"];
-
-export function ProcessSection({ copy, how }: { copy: Copy["process"]; how: Messages["home"]["how"] }) {
-  return (
-    <div className="pg">
-      <section className="pg-sec" id="process" aria-labelledby="process-title">
-        <SectionLabel number={4}>{copy.label}</SectionLabel>
-        <div className="sv-intro">
-          <h2 className="er-h2" id="process-title">
-            {copy.title}
-          </h2>
-        </div>
-        <ol className="er-steps">
-          {how.steps.map((step, index) => (
-            <li key={step.title} className="er-step">
-              <span className="er-step__num">{String(index + 1).padStart(2, "0")}</span>
-              <h3 className="er-step__title">{step.title}</h3>
-              <p className="er-step__text">{step.text}</p>
-              <a
-                className="sv-tag"
-                href={`#${stepOffers[index]}`}
-                data-track="cta_click"
-                data-track-cta-id={`process_step_${index + 1}`}
-                data-track-location="process"
-              >
-                → {copy.tags[index]}
-              </a>
-            </li>
-          ))}
-        </ol>
-      </section>
-    </div>
-  );
-}
-
 export function ProofSection({
   locale,
   copy,
@@ -354,7 +232,7 @@ export function ProofSection({
   return (
     <div className="pg">
       <section className="pg-sec" id="proof" aria-labelledby="proof-title">
-        <SectionLabel number={5}>{copy.label}</SectionLabel>
+        <SectionLabel number={2}>{copy.label}</SectionLabel>
         <div className="sv-intro">
           <h2 className="er-h2" id="proof-title">
             {copy.title}
@@ -428,7 +306,7 @@ export function NextSection({ copy }: { copy: Copy["next"] }) {
   return (
     <div className="pg">
       <section className="pg-sec" id="next" aria-labelledby="next-title">
-        <SectionLabel number={6}>{copy.label}</SectionLabel>
+        <SectionLabel number={3}>{copy.label}</SectionLabel>
         <div className="sv-intro">
           <h2 className="er-h2" id="next-title">
             {copy.title}
@@ -455,7 +333,7 @@ export function FaqSection({ copy }: { copy: Copy["faq"] }) {
       <section className="pg-sec" id="faq" aria-labelledby="faq-title">
         <div className="pg-grid">
           <div className="pg-full">
-            <SectionLabel number={7}>{copy.label}</SectionLabel>
+            <SectionLabel number={4}>{copy.label}</SectionLabel>
           </div>
           <div className="pg-side">
             <h2 className="er-h2" id="faq-title" style={{ marginTop: "var(--space-6)" }}>
@@ -500,7 +378,7 @@ export function ServicesContact({
       <section className="pg-sec" id="contact" tabIndex={-1} aria-labelledby="contact-title">
         <div className="sv-contact">
           <div className="pg-full" style={{ gridColumn: "1 / -1" }}>
-            <SectionLabel number={8}>{copy.label}</SectionLabel>
+            <SectionLabel number={5}>{copy.label}</SectionLabel>
           </div>
           <div className="sv-contact__side">
             <h2 className="er-h2" id="contact-title">

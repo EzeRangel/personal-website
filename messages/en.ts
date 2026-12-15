@@ -324,27 +324,6 @@ export const en = {
       cta: "Start with the diagnosis",
       offers: "See all four offers ↓",
     },
-    fit: {
-      label: "Who it’s for",
-      title: "For founders who need to ship, not to hire a team.",
-      yes: {
-        title: "This is for you if",
-        items: [
-          "You have an idea or a prototype, and nobody technical on your team.",
-          "You need a web or mobile app.",
-          "You want real users trying it in weeks, not months.",
-          "You want to know the price before you start.",
-        ],
-      },
-      no: {
-        title: "It’s not for you if",
-        items: [
-          "You need a team of ten for a year.",
-          "You want to pay by the hour with no end date.",
-          "You need a website to promote a local business.",
-        ],
-      },
-    },
     offers: {
       label: "Services",
       title: "Start small. Grow when it works.",
@@ -452,31 +431,6 @@ export const en = {
         closed: "Launch spots are taken. Regular prices apply.",
       },
       notSure: "Not sure which one fits? Start with the diagnosis →",
-    },
-    compare: {
-      label: "Your options",
-      title: "Other ways to get your first version.",
-      lead: "Each one works for someone. This is what each one costs you.",
-      columns: { option: "Option", get: "What you get", cost: "What it costs you" },
-      rows: [
-        { option: "An agency", get: "A full team", cost: "You pay for their structure, and it takes months." },
-        { option: "A marketplace freelancer", get: "Low hourly rates", cost: "It’s hard to know who you hired until you’ve paid." },
-        { option: "No-code tools", get: "A fast, cheap start", cost: "You hit a wall when the product grows." },
-        { option: "A technical cofounder", get: "Someone in it for the long run", cost: "Part of your company, and months to find them." },
-        { option: "Waiting", get: "Nothing to pay", cost: "The idea stays untested." },
-      ],
-      me: {
-        option: "Working with me",
-        get: "Web and mobile, launched for real users, from the person who builds it",
-        cost: "A fixed price, from $250 USD.",
-      },
-      after: "See what the diagnosis includes ↑",
-    },
-    process: {
-      label: "How I work",
-      title: "Each step has its own offer.",
-      // Step texts and the closing note come from home.how, word for word.
-      tags: ["Diagnosis", "First version", "Launch", "Support"],
     },
     proof: {
       label: "Proof",

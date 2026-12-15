@@ -318,27 +318,6 @@ export const es: DeepString<Messages> = {
       cta: "Empezar con el diagnóstico",
       offers: "Ver las cuatro ofertas ↓",
     },
-    fit: {
-      label: "Para quién es",
-      title: "Para fundadores que necesitan lanzar, no armar un equipo.",
-      yes: {
-        title: "Es para ti si",
-        items: [
-          "Tienes una idea o un prototipo, y nadie técnico en tu equipo.",
-          "Necesitas una app web o móvil.",
-          "Quieres usuarios reales probándola en semanas, no en meses.",
-          "Quieres saber el precio antes de empezar.",
-        ],
-      },
-      no: {
-        title: "No es para ti si",
-        items: [
-          "Necesitas un equipo de diez personas durante un año.",
-          "Quieres pagar por hora sin fecha de cierre.",
-          "Buscas un sitio web para promocionar tu negocio local.",
-        ],
-      },
-    },
     offers: {
       label: "Servicios",
       title: "Empieza chico. Crece cuando funcione.",
@@ -447,30 +426,6 @@ export const es: DeepString<Messages> = {
         closed: "Los lugares de lanzamiento ya se tomaron. Aplican los precios normales.",
       },
       notSure: "¿No sabes cuál te conviene? Empieza por el diagnóstico →",
-    },
-    compare: {
-      label: "Tus opciones",
-      title: "Otras formas de tener tu primera versión.",
-      lead: "Cada una le sirve a alguien. Esto es lo que te cuesta cada una.",
-      columns: { option: "Opción", get: "Lo que ganas", cost: "Lo que te cuesta" },
-      rows: [
-        { option: "Una agencia", get: "Un equipo completo", cost: "Pagas su estructura y tarda meses." },
-        { option: "Un freelancer de marketplace", get: "Tarifas bajas por hora", cost: "Es difícil saber a quién contrataste hasta que ya pagaste." },
-        { option: "Herramientas no-code", get: "Un arranque rápido y barato", cost: "Te topas con un límite cuando el producto crece." },
-        { option: "Un socio técnico", get: "Alguien comprometido a largo plazo", cost: "Una parte de tu empresa, y meses para encontrarlo." },
-        { option: "Esperar", get: "Nada que pagar", cost: "La idea sigue sin probarse." },
-      ],
-      me: {
-        option: "Trabajar conmigo",
-        get: "Web y móvil, lanzada para usuarios reales, con la misma persona que la construye",
-        cost: "Un precio fijo, desde $250 USD.",
-      },
-      after: "Mira qué incluye el diagnóstico ↑",
-    },
-    process: {
-      label: "Cómo trabajo",
-      title: "Cada paso tiene su oferta.",
-      tags: ["Diagnóstico", "Primera versión", "Lanzamiento", "Mantenimiento"],
     },
     proof: {
       label: "Pruebas",
