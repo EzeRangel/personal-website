@@ -56,7 +56,7 @@ export const services = {
       // Written in Spanish; the English page shows a translation and says so.
       original: "es" as const,
       // Short pull quote for the social proof band under the hero, split so one phrase can be
-      // italicised. The full quote stays below.
+      // italicised. The full quote is kept below as the source.
       excerpt: {
         en: {
           before: "One of the best people I’ve brought onto my team. I ",

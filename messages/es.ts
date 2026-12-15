@@ -432,14 +432,6 @@ export const es: DeepString<Messages> = {
       title: "Productos que construí de punta a punta.",
       lead: "No solo construyo para clientes. Construyo productos propios y los pongo frente a usuarios reales.",
       betaUsers: "{count} personas lo usan en la beta.",
-      testimonials: {
-        label: "Testimonios",
-        slide: "{current} de {total}",
-        previous: "Testimonio anterior",
-        next: "Testimonio siguiente",
-        translated: "Traducido del español",
-        linkedin: "Verlo en LinkedIn ↗",
-      },
       allWork: "Todo el trabajo",
     },
     next: {

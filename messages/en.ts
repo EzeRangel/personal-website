@@ -437,14 +437,6 @@ export const en = {
       title: "Products I built end to end.",
       lead: "I don’t just build for clients. I build my own products, and I put them in front of real users.",
       betaUsers: "{count} people using it in the beta.",
-      testimonials: {
-        label: "Testimonials",
-        slide: "{current} of {total}",
-        previous: "Previous testimonial",
-        next: "Next testimonial",
-        translated: "Translated from Spanish",
-        linkedin: "See it on LinkedIn ↗",
-      },
       allWork: "All work",
     },
     next: {
