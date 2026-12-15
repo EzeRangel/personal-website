@@ -7,7 +7,6 @@ import { socialLinks } from "@/lib/social";
 import { CopyEmail } from "@/components/home/CopyEmail";
 import { InquiryForm } from "@/components/services/InquiryForm";
 import { OfferLink } from "@/components/services/OfferLink";
-import { Testimonials, type Testimonial } from "@/components/services/Testimonials";
 import { Cursor } from "@/components/ui/Cursor";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import { StatusChip } from "@/components/ui/StatusChip";
@@ -41,6 +40,50 @@ export function ServicesHero({ copy }: { copy: Copy["hero"] }) {
         </div>
       </section>
     </div>
+  );
+}
+
+export type SocialProofQuote = {
+  excerpt: { before: string; emphasis: string; after: string };
+  name: string;
+  role: string;
+  translated: boolean;
+  lang: Locale;
+};
+
+// Proof band under the hero: surface panel, label rail on the left, quote(s) on the right and a
+// closing data line. One testimonial today; more would stack in the same list.
+export function SocialProofSection({ copy, quotes }: { copy: Copy["socialProof"]; quotes: SocialProofQuote[] }) {
+  if (quotes.length === 0) return null;
+  return (
+    <section className="sv-social" aria-labelledby="social-title">
+      <div className="pg sv-social__inner">
+        <h2 className="sv-social__label" id="social-title">
+          <span className="sv-social__mark" aria-hidden="true" />
+          {copy.label}
+        </h2>
+        <div className="sv-social__list">
+          {quotes.map((item) => (
+            <figure key={item.name} className="sv-social__quote">
+              <blockquote lang={item.lang}>
+                “{item.excerpt.before}
+                <em className="er-em">{item.excerpt.emphasis}</em>
+                {item.excerpt.after}”
+              </blockquote>
+              <figcaption className="sv-social__who">
+                <span className="sv-social__name">{item.name}</span>
+                <span className="er-small">{item.role}</span>
+                {item.translated && (
+                  <span className="sv-quote__meta">
+                    <span className="er-meta">{copy.translated}</span>
+                  </span>
+                )}
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+      </div>
+    </section>
   );
 }
 
@@ -253,7 +296,6 @@ export function ProofSection({
   projects,
   published,
   rowAriaLabel,
-  testimonials,
   clients,
   clientsCopy,
 }: {
@@ -262,7 +304,6 @@ export function ProofSection({
   projects: Project[];
   published: Set<string>;
   rowAriaLabel: string;
-  testimonials: Testimonial[];
   clients: ClientEntry[];
   clientsCopy: Messages["work"]["index"]["clients"];
 }) {
@@ -316,14 +357,11 @@ export function ProofSection({
             );
           })}
         </ul>
-        {(testimonials.length > 0 || clients.length > 0) && (
+        {clients.length > 0 && (
           <div className="sv-proof">
-            {testimonials.length > 0 && <Testimonials items={testimonials} copy={copy.testimonials} />}
-            {clients.length > 0 && (
-              <div className="sv-clients">
-                <ClientTable clients={clients} copy={clientsCopy} />
-              </div>
-            )}
+            <div className="sv-clients">
+              <ClientTable clients={clients} copy={clientsCopy} />
+            </div>
           </div>
         )}
         <div className="pg-more" style={{ justifyContent: "flex-start", marginTop: "var(--space-8)" }}>

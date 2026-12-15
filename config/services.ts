@@ -47,10 +47,27 @@ export const services = {
     {
       id: "abraham-e",
       name: "Abraham E.",
-      role: "Director of Product Management, Top Doctors",
+      role: {
+        en: "Director of Product Management, Top Doctors",
+        es: "Director de Product Management, Top Doctors",
+      },
       href: "",
       // Written in Spanish; the English page shows a translation and says so.
       original: "es" as const,
+      // Short pull quote for the social proof band under the hero, split so one phrase can be
+      // italicised. The full quote stays below.
+      excerpt: {
+        en: {
+          before: "One of the best people I’ve brought onto my team. I ",
+          emphasis: "highly recommend",
+          after: " his work.",
+        },
+        es: {
+          before: "Uno de los mejores elementos que pude integrar en mi equipo de trabajo. ",
+          emphasis: "Recomiendo ampliamente",
+          after: " su trabajo.",
+        },
+      },
       quote: {
         en: "Ezequiel is a dedicated, innovative professional with a real drive to learn. He took on a critical role in the company and moved it forward in very little time, through effort and dedication. One of the best people I’ve brought onto my team. I highly recommend his work.",
         es: "Ezequiel es un profesionista dedicado, innovador y con muchas ganas de aprender. Tomó un puesto crítico dentro de la empresa y logró llevarlo adelante en muy poco tiempo a base de esfuerzo y dedicación. Uno de los mejores elementos que pude integrar en mi equipo de trabajo. Recomiendo ampliamente su trabajo.",

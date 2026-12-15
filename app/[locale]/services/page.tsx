@@ -13,8 +13,9 @@ import {
   ProofSection,
   ServicesContact,
   ServicesHero,
+  SocialProofSection,
+  type SocialProofQuote,
 } from "@/components/services/sections";
-import type { Testimonial } from "@/components/services/Testimonials";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { getClientWork, getProjects, getPublishedCases } from "@/lib/content";
 import { getMessages, isLocale, localePath } from "@/lib/i18n";
@@ -27,8 +28,8 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/services
   return pageMetadata({ locale, path: "/services", title: copy.seoTitle, description: copy.description, ogTitle: copy.ogTitle });
 }
 
-// Hero · 01 Who it's for · 02 Offers · 03 Your options · 04 How I work · 05 Proof ·
-// 06 What happens next · 07 Questions · 08 Contact (form).
+// Hero · Social proof · 01 Who it's for · 02 Offers · 03 Your options · 04 How I work ·
+// 05 Proof · 06 What happens next · 07 Questions · 08 Contact (form).
 export default async function ServicesPage({ params }: PageProps<"/[locale]/services">) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
@@ -37,12 +38,11 @@ export default async function ServicesPage({ params }: PageProps<"/[locale]/serv
   const url = `${site.url}${localePath(locale, "/services")}`;
   const offerNames = Object.fromEntries(offers.map((offer) => [offer.id, copy.offers.items[offer.id].name])) as Record<OfferId, string>;
   const published = new Set(getPublishedCases(locale).map((study) => study.slug));
-  const testimonials: Testimonial[] = services.testimonials.map((item) => ({
-    id: item.id,
+  const clients = getClientWork(locale);
+  const quotes: SocialProofQuote[] = services.testimonials.map((item) => ({
+    excerpt: item.excerpt[locale],
     name: item.name,
-    role: item.role,
-    href: item.href,
-    quote: item.quote[locale],
+    role: item.role[locale],
     translated: item.original !== locale,
     lang: locale,
   }));
@@ -89,6 +89,7 @@ export default async function ServicesPage({ params }: PageProps<"/[locale]/serv
       />
       <ServicesTracking locale={locale} />
       <ServicesHero copy={copy.hero} />
+      <SocialProofSection copy={copy.socialProof} quotes={quotes} />
       <FitSection copy={copy.fit} />
       <OffersSection locale={locale} copy={copy.offers} />
       <CompareSection copy={copy.compare} />
@@ -99,8 +100,7 @@ export default async function ServicesPage({ params }: PageProps<"/[locale]/serv
         projects={getProjects(locale)}
         published={published}
         rowAriaLabel={messages.home.work.rowAriaLabel}
-        testimonials={testimonials}
-        clients={getClientWork(locale)}
+        clients={clients}
         clientsCopy={messages.work.index.clients}
       />
       <NextSection copy={copy.next} />

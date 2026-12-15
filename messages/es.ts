@@ -308,6 +308,10 @@ export const es: DeepString<Messages> = {
       note: "Llamada gratis de 20 min · Respondo el mismo día",
       prices: "Ver precios ↓",
     },
+    socialProof: {
+      label: "En sus palabras",
+      translated: "Traducido del español",
+    },
     fit: {
       label: "Para quién es",
       title: "Para fundadores que necesitan lanzar, no armar un equipo.",

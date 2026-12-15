@@ -314,6 +314,10 @@ export const en = {
       note: "Free 20-minute call · Same-day reply",
       prices: "See prices ↓",
     },
+    socialProof: {
+      label: "In their words",
+      translated: "Translated from Spanish",
+    },
     fit: {
       label: "Who it’s for",
       title: "For founders who need to ship, not to hire a team.",
