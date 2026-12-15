@@ -15,10 +15,11 @@ export type Offer = {
   unit?: "launch" | "month";
 };
 
+// Display order follows the buyer's stage: diagnose → build → launch → maintain.
 export const offers: readonly Offer[] = [
   { id: "diagnosis", anchor: "offer-diagnosis", position: 1, price: 250, from: false },
-  { id: "launch", anchor: "offer-launch", position: 2, price: 350, from: false, unit: "launch" },
-  { id: "first_version", anchor: "offer-first-version", position: 3, price: 3000, from: true },
+  { id: "first_version", anchor: "offer-first-version", position: 2, price: 3000, from: true },
+  { id: "launch", anchor: "offer-launch", position: 3, price: 350, from: false, unit: "launch" },
   { id: "support", anchor: "offer-support", position: 4, price: 300, from: true, unit: "month" },
 ];
 

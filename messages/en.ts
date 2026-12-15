@@ -348,12 +348,14 @@ export const en = {
     offers: {
       label: "Services",
       title: "Start small. Grow when it works.",
-      lead: "Most projects start with the diagnosis. It costs little and gives you a fixed price for everything else.",
+      lead: "Every offer has a fixed price and a timeline. Most projects start with the diagnosis: it costs little and sets the price for everything else.",
       includes: "Includes",
       items: {
         diagnosis: {
           name: "First-version diagnosis",
           result: "Know what to build first, what it costs and how long it takes.",
+          pitch:
+            "You bring the idea or the half-built prototype. I turn it into a scope you can budget and a fixed price to build it. If we go on to build it, the fee comes off the first version.",
           price: "{price} USD",
           priceNote: "Fully credited if you hire me for the first version.",
           groups: [
@@ -375,6 +377,8 @@ export const en = {
         launch: {
           name: "Ship what you already built",
           result: "You built something. I’ll get it to real users.",
+          pitch:
+            "You already built it; it just needs to reach users. I deploy it on your own accounts, handle App Store and Google Play review, and deal with rejections until it’s live.",
           price: "{price} USD per launch",
           priceNote: "A web app is one launch. Each store is one launch.",
           groups: [
@@ -402,6 +406,8 @@ export const en = {
         first_version: {
           name: "First version",
           result: "A web or mobile product that real people can use.",
+          pitch:
+            "The first version is the shortest app someone would pay to use. We cut what doesn’t prove the idea, and I build the rest in stages you can try every week.",
           price: "From {price} USD",
           priceNote: "Fixed price, set in the diagnosis.",
           groups: [
@@ -423,6 +429,8 @@ export const en = {
         support: {
           name: "Ongoing support",
           result: "Keep improving it with what your users tell you.",
+          pitch:
+            "Launch is when the feedback starts. I stay month to month to fix what users trip on and to update the app when Apple or Google change their rules.",
           price: "From {price} USD/month",
           // PENDING: cancellation terms.
           priceNote: "Month to month. [CANCELLATION TERMS]",

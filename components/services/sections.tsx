@@ -179,33 +179,37 @@ export function OffersSection({ locale, copy }: { locale: Locale; copy: Copy["of
           <p className="er-lead">{copy.lead}</p>
         </div>
         <ol className="sv-offers">
-          {offers.map((offer) => {
+          {offers.map((offer, index) => {
             const item = copy.items[offer.id];
             return (
-              <li key={offer.id} className="sv-card" id={offer.anchor} data-offer-id={offer.id} data-offer-position={offer.position}>
-                <div className="sv-card__top">
-                  <span className="er-meta">{item.timeline}</span>
-                </div>
-                <div className="sv-card__head">
-                  <h3 className="er-h3 sv-card__name">{item.name}</h3>
-                  <p className="sv-card__result">{item.result}</p>
-                </div>
-                <div className="sv-price">
-                  <p className="sv-price__amount">{format(item.price, { price: formatUsd(offer.price) })}</p>
-                  <p className="er-small sv-price__note">{item.priceNote}</p>
-                </div>
-                {item.groups.map((group, index) => (
-                  <div key={index} className="sv-incl">
-                    <h4 className="sv-incl__title">{group.title || copy.includes}</h4>
-                    <ul className="sv-list">
-                      {group.items.map((line) => (
-                        <li key={line}>{line}</li>
-                      ))}
-                    </ul>
+              <li key={offer.id} className="sv-offer" id={offer.anchor} data-offer-id={offer.id} data-offer-position={offer.position}>
+                <div className="sv-offer__main">
+                  <p className="sv-offer__kicker">
+                    <span className="sv-offer__num">{String(index + 1).padStart(2, "0")}</span>
+                    <span>{item.name}</span>
+                  </p>
+                  <h3 className="sv-offer__result">{item.result}</h3>
+                  <p className="sv-offer__pitch">{item.pitch}</p>
+                  <div className="sv-offer__incl">
+                    {item.groups.map((group, groupIndex) => (
+                      <div key={groupIndex} className="sv-incl">
+                        <h4 className="sv-incl__title">{group.title || copy.includes}</h4>
+                        <ul className="sv-list">
+                          {group.items.map((line) => (
+                            <li key={line}>{line}</li>
+                          ))}
+                        </ul>
+                      </div>
+                    ))}
+                    {item.requirement && <p className="er-small sv-offer__req">{item.requirement}</p>}
                   </div>
-                ))}
-                {item.requirement && <p className="er-small">{item.requirement}</p>}
-                <div className="sv-card__foot">
+                </div>
+                <div className="sv-offer__buy">
+                  <p className="er-meta sv-offer__time">{item.timeline}</p>
+                  <div className="sv-price">
+                    <p className="sv-price__amount">{format(item.price, { price: formatUsd(offer.price) })}</p>
+                    <p className="er-small sv-price__note">{item.priceNote}</p>
+                  </div>
                   <OfferLink
                     className="er-btn er-btn--secondary"
                     href={`${servicesPath}?offer=${offer.id}#contact`}

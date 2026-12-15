@@ -342,12 +342,14 @@ export const es: DeepString<Messages> = {
     offers: {
       label: "Servicios",
       title: "Empieza chico. Crece cuando funcione.",
-      lead: "Casi todos los proyectos empiezan con el diagnóstico. Cuesta poco y te da un precio fijo para todo lo demás.",
+      lead: "Cada oferta tiene precio fijo y plazo. Casi todos los proyectos empiezan con el diagnóstico: cuesta poco y define el precio de todo lo demás.",
       includes: "Incluye",
       items: {
         diagnosis: {
           name: "Diagnóstico de primera versión",
           result: "Sabrás qué construir primero, cuánto cuesta y cuánto tarda.",
+          pitch:
+            "Tú traes la idea o el prototipo a medias. Yo lo convierto en un alcance que puedes presupuestar y en un precio fijo para construirlo. Si seguimos, el diagnóstico se descuenta de la primera versión.",
           price: "{price} USD",
           priceNote: "Se descuenta completo si después contratas la primera versión.",
           groups: [
@@ -369,6 +371,8 @@ export const es: DeepString<Messages> = {
         launch: {
           name: "Lanza lo que ya construiste",
           result: "Tienes algo hecho. Te lo dejo en manos de usuarios reales.",
+          pitch:
+            "Ya lo construiste; solo falta que llegue a usuarios. Lo despliego en tus propias cuentas, llevo la revisión de App Store y Google Play y resuelvo los rechazos hasta que esté publicado.",
           price: "{price} USD por lanzamiento",
           priceNote: "Una web app es un lanzamiento. Cada store es un lanzamiento.",
           groups: [
@@ -396,6 +400,8 @@ export const es: DeepString<Messages> = {
         first_version: {
           name: "Primera versión",
           result: "Un producto web o móvil que gente real puede usar.",
+          pitch:
+            "La primera versión es la app más corta que alguien pagaría por usar. Recortamos lo que no prueba la idea y construyo el resto en etapas que puedes probar cada semana.",
           price: "Desde {price} USD",
           priceNote: "Precio fijo, definido en el diagnóstico.",
           groups: [
@@ -417,6 +423,8 @@ export const es: DeepString<Messages> = {
         support: {
           name: "Mantenimiento",
           result: "Sigue mejorándola con lo que te dicen tus usuarios.",
+          pitch:
+            "El lanzamiento es cuando empiezan los comentarios. Sigo mes a mes para arreglar lo que estorba a tus usuarios y actualizar la app cuando Apple o Google cambian sus reglas.",
           price: "Desde {price} USD/mes",
           // PENDIENTE: condiciones de cancelación.
           priceNote: "Mes a mes. [CONDICIONES DE CANCELACIÓN]",
