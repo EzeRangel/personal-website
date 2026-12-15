@@ -312,6 +312,12 @@ export const es: DeepString<Messages> = {
       label: "En sus palabras",
       translated: "Traducido del español",
     },
+    nextStep: {
+      title: "Descubre qué construir primero.",
+      text: "$250 y una semana. Te llevas qué construir primero, cuánto cuesta y cuánto tarda, por escrito, y te lo acredito si construyo tu primera versión.",
+      cta: "Empezar con el diagnóstico",
+      offers: "Ver las cuatro ofertas ↓",
+    },
     fit: {
       label: "Para quién es",
       title: "Para fundadores que necesitan lanzar, no armar un equipo.",

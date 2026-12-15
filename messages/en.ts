@@ -318,6 +318,12 @@ export const en = {
       label: "In their words",
       translated: "Translated from Spanish",
     },
+    nextStep: {
+      title: "Know what to build first.",
+      text: "$250, one week. You get what to build first, what it costs and how long it takes, in writing — fully credited if I build your first version.",
+      cta: "Start with the diagnosis",
+      offers: "See all four offers ↓",
+    },
     fit: {
       label: "Who it’s for",
       title: "For founders who need to ship, not to hire a team.",

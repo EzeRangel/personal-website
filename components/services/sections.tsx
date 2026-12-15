@@ -87,11 +87,51 @@ export function SocialProofSection({ copy, quotes }: { copy: Copy["socialProof"]
   );
 }
 
+const diagnosis = offers.find((offer) => offer.id === "diagnosis")!;
+
+// CTA between the testimonial and the offer ladder: the concrete, low-risk first step.
+export function NextStepSection({ locale, copy }: { locale: Locale; copy: Copy["nextStep"] }) {
+  const servicesPath = localePath(locale, "/services");
+  return (
+    <div className="pg">
+      <section className="pg-sec sv-nextstep" aria-labelledby="nextstep-title">
+        <div className="sv-nextstep__panel">
+          <h2 className="sv-nextstep__title" id="nextstep-title">
+            {copy.title}
+            <Cursor variant="serif" />
+          </h2>
+          <p className="er-lead sv-nextstep__text">{copy.text}</p>
+          <div className="sv-ctas">
+            <OfferLink
+              className="er-btn er-btn--primary"
+              href={`${servicesPath}?offer=${diagnosis.id}#contact`}
+              offer={diagnosis.id}
+              position={diagnosis.position}
+              priceFrom={diagnosis.price}
+            >
+              {copy.cta} <span className="er-btn__arrow" aria-hidden="true">→</span>
+            </OfferLink>
+            <a
+              className="sv-textlink"
+              href="#offers"
+              data-track="cta_click"
+              data-track-cta-id="next_step_offers"
+              data-track-location="next_step"
+            >
+              {copy.offers}
+            </a>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}
+
 export function FitSection({ copy }: { copy: Copy["fit"] }) {
   return (
     <div className="pg">
       <section className="pg-sec" id="fit" aria-labelledby="fit-title">
-        <SectionLabel number={1}>{copy.label}</SectionLabel>
+        <SectionLabel number={2}>{copy.label}</SectionLabel>
         <div className="sv-intro">
           <h2 className="er-h2" id="fit-title">
             {copy.title}
@@ -131,7 +171,7 @@ export function OffersSection({ locale, copy }: { locale: Locale; copy: Copy["of
   return (
     <div className="pg">
       <section className="pg-sec" id="offers" aria-labelledby="offers-title">
-        <SectionLabel number={2}>{copy.label}</SectionLabel>
+        <SectionLabel number={1}>{copy.label}</SectionLabel>
         <div className="sv-intro">
           <h2 className="er-h2" id="offers-title">
             {copy.title}

@@ -8,6 +8,7 @@ import {
   FaqSection,
   FitSection,
   NextSection,
+  NextStepSection,
   OffersSection,
   ProcessSection,
   ProofSection,
@@ -28,8 +29,8 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/services
   return pageMetadata({ locale, path: "/services", title: copy.seoTitle, description: copy.description, ogTitle: copy.ogTitle });
 }
 
-// Hero · Social proof · 01 Who it's for · 02 Offers · 03 Your options · 04 How I work ·
-// 05 Proof · 06 What happens next · 07 Questions · 08 Contact (form).
+// Hero · Social proof · Next step CTA · 01 Offers · 02 Who it's for · 03 Your options ·
+// 04 How I work · 05 Proof · 06 What happens next · 07 Questions · 08 Contact (form).
 export default async function ServicesPage({ params }: PageProps<"/[locale]/services">) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
@@ -90,8 +91,9 @@ export default async function ServicesPage({ params }: PageProps<"/[locale]/serv
       <ServicesTracking locale={locale} />
       <ServicesHero copy={copy.hero} />
       <SocialProofSection copy={copy.socialProof} quotes={quotes} />
-      <FitSection copy={copy.fit} />
+      <NextStepSection locale={locale} copy={copy.nextStep} />
       <OffersSection locale={locale} copy={copy.offers} />
+      <FitSection copy={copy.fit} />
       <CompareSection copy={copy.compare} />
       <ProcessSection copy={copy.process} how={messages.home.how} />
       <ProofSection
