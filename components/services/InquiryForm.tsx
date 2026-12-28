@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState, useTransition } from "react";
+import { useActionState, useEffect, useRef, useState, useTransition } from "react";
 import { sendInquiry, sendInquiryForm } from "@/app/[locale]/services/actions";
 import { offerEvent } from "@/components/services/OfferLink";
 import { budgetRanges, isOfferChoice, offerIds, type OfferChoice, type OfferId } from "@/config/services";
@@ -47,13 +47,20 @@ export function InquiryForm({
   privacyHref: string;
   bookingUrl: string;
 }) {
-  const [values, setValues] = useState<InquiryValues>(emptyValues);
-  const [errors, setErrors] = useState<FieldErrors>({});
-  const [summary, setSummary] = useState<Field[]>([]);
-  const [offer, setOffer] = useState<OfferChoice>("none");
+  // `posted` is only set when the form was sent without JavaScript (or before hydration): the
+  // server renders the page again with the answer. With JavaScript, onSubmit handles everything.
+  const [posted, formAction] = useActionState(sendInquiryForm, null);
+  const postedErrors: FieldErrors = posted?.result.status === "invalid" ? posted.result.errors : {};
+  const [values, setValues] = useState<InquiryValues>(posted?.values ?? emptyValues);
+  const [errors, setErrors] = useState<FieldErrors>(postedErrors);
+  const [summary, setSummary] = useState<Field[]>(fieldOrder.filter((field) => postedErrors[field]));
+  const [offer, setOffer] = useState<OfferChoice>(posted?.offer ?? "none");
   const [changing, setChanging] = useState(false);
-  const [status, setStatus] = useState<Status>("idle");
-  const [sentName, setSentName] = useState("");
+  const [status, setStatus] = useState<Status>(
+    posted?.result.status === "ok" ? "done" : posted?.result.status === "fail" ? "fail" : "idle",
+  );
+  const [sentName, setSentName] = useState(posted?.values.name.trim() ?? "");
+  const [replied, setReplied] = useState(posted?.result.status === "ok" && posted.result.replied);
   const [utm, setUtm] = useState<Record<string, string>>({});
   const [, startTransition] = useTransition();
   const started = useRef(false);
@@ -138,6 +145,7 @@ export function InquiryForm({
         if (result.status === "ok") {
           track("form_submit", { offer_id: offer, budget_range: values.budget, locale });
           setSentName(values.name.trim());
+          setReplied(result.replied);
           setStatus("done");
         } else if (result.status === "invalid") {
           const fields = fieldOrder.filter((field) => result.errors[field]);
@@ -147,7 +155,7 @@ export function InquiryForm({
           track("form_error", { error_fields: fields.join(","), error_count: fields.length });
           requestAnimationFrame(() => summaryRef.current?.focus());
         } else {
-          track("form_fail", { reason: "server" });
+          track("form_fail", { reason: result.reason });
           setStatus("fail");
         }
       } catch {
@@ -160,10 +168,10 @@ export function InquiryForm({
   if (status === "done") {
     return (
       <div className="sv-done" aria-live="polite">
-        <h3 ref={doneRef} tabIndex={-1}>
+        <h3 ref={doneRef} tabIndex={-1} autoFocus={posted !== null}>
           {format(copy.success.title, { name: sentName })}
         </h3>
-        <p className="er-body">{copy.success.text}</p>
+        <p className="er-body">{replied ? `${copy.success.text} ${copy.success.replied}` : copy.success.text}</p>
         <div className="sv-done__invite">
           {bookingUrl && (
             <>
@@ -197,9 +205,9 @@ export function InquiryForm({
   const [failBefore, failAfter] = copy.serverError.split("{email}");
 
   return (
-    <form className="sv-form" aria-label={copy.ariaLabel} noValidate action={sendInquiryForm} onSubmit={onSubmit}>
+    <form className="sv-form" aria-label={copy.ariaLabel} noValidate action={formAction} onSubmit={onSubmit}>
       {visibleSummary.length > 0 && (
-        <div className="sv-summary" role="alert" tabIndex={-1} ref={summaryRef}>
+        <div className="sv-summary" role="alert" tabIndex={-1} autoFocus={posted !== null} ref={summaryRef}>
           <p>{visibleSummary.length === 1 ? copy.summary.one : format(copy.summary.other, { count: visibleSummary.length })}</p>
           <ul>
             {visibleSummary.map((field) => (
@@ -335,7 +343,7 @@ export function InquiryForm({
       </fieldset>
 
       {status === "fail" && (
-        <p className="sv-fail" role="alert">
+        <p className="sv-fail" role="alert" tabIndex={-1} autoFocus={posted !== null}>
           {failBefore}
           <a className="er-link" href={`mailto:${email}`} data-track="email_click" data-track-location="contact">
             {email}

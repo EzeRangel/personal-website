@@ -236,12 +236,12 @@ export const es: DeepString<Messages> = {
     // BORRADOR, sin revisión legal.
     seoTitle: "Privacidad · Ezequiel Rangel",
     description:
-      "Qué datos recoge ezerangel.com y para qué: Google Analytics solo con tu consentimiento y tu correo solo para responderte cuando me escribes. Nada más.",
+      "Qué datos recoge ezerangel.com y para qué: Google Analytics solo con tu consentimiento y los datos que me mandas solo para responderte.",
     kicker: "Privacidad",
     title: "Aviso de privacidad.",
     lead: "Qué recoge este sitio, para qué y cómo cambiar de opinión. Corto a propósito.",
     facts: {
-      updated: { label: "Actualizado", value: "27 nov 2026" },
+      updated: { label: "Actualizado", value: "28 dic 2026" },
       appliesTo: { label: "Aplica a", value: "ezerangel.com" },
       contact: { label: "Contacto" },
     },
@@ -257,9 +257,11 @@ export const es: DeepString<Messages> = {
       collect: {
         title: "Qué recojo",
         text: [
-          "Nada sobre ti, salvo que aceptes la analítica. Vercel, que aloja el sitio, ve datos técnicos básicos de cada visita (más abajo).",
+          "Nada sobre ti, salvo que me escribas o aceptes la analítica. Vercel, que aloja el sitio, ve datos técnicos básicos de cada visita (más abajo).",
           "Si aceptas, Google Analytics 4 registra qué páginas visitas, cómo llegaste, tu dispositivo y navegador, y tu ubicación aproximada. Lo uso para saber qué páginas se leen. No vendo estos datos.",
-          "Si me escribes, guardo tu correo y tu mensaje solo para responderte.",
+          "Si me escribes por correo, guardo tu correo y tu mensaje solo para responderte.",
+          "Si usas el formulario de Servicios, recibo tu nombre, tu correo, tu idea, tu presupuesto, la oferta que elegiste y el idioma de la página. Si llegaste desde un enlace de campaña, también recibo sus etiquetas (utm). Lo uso solo para responderte. Tu dirección IP se usa unos minutos para frenar envíos repetidos.",
+          "Si agendas una llamada, recibo los datos que escribes al reservar.",
         ],
       },
       cookies: {
@@ -276,6 +278,7 @@ export const es: DeepString<Messages> = {
         title: "Quién más los procesa",
         text: [
           "Google procesa los datos de analítica. Vercel aloja el sitio y procesa datos técnicos de cada visita para servir las páginas.",
+          "Resend envía los correos del formulario de Servicios. Zoho aloja mi correo. Cal.com procesa los datos de tu reserva si agendas una llamada.",
         ],
       },
       rights: {
@@ -305,7 +308,7 @@ export const es: DeepString<Messages> = {
       title: { before: "Tu primera ", emphasis: "app web o móvil", after: ", en manos de usuarios reales en semanas." },
       lead: "La construyo para fundadores sin equipo técnico: un ingeniero sénior de la idea al lanzamiento. Precio fijo, pagado por etapas.",
       cta: "Cuéntame qué quieres construir",
-      note: "Llamada gratis de 20 min · Respondo el mismo día",
+      note: "Llamada gratis de 20 min · Respondo el mismo día hábil",
       prices: "Ver precios ↓",
     },
     socialProof: {
@@ -405,8 +408,7 @@ export const es: DeepString<Messages> = {
           pitch:
             "El lanzamiento es cuando empiezan los comentarios. Sigo mes a mes para arreglar lo que estorba a tus usuarios y actualizar la app cuando Apple o Google cambian sus reglas.",
           price: "Desde {price} USD/mes",
-          // PENDIENTE: condiciones de cancelación.
-          priceNote: "Mes a mes. [CONDICIONES DE CANCELACIÓN]",
+          priceNote: "Mes a mes. Cancela cuando quieras, con aviso antes del siguiente mes.",
           groups: [
             {
               title: "",
@@ -530,7 +532,8 @@ export const es: DeepString<Messages> = {
       serverError: "No se envió. Escríbeme a {email} y te respondo igual.",
       success: {
         title: "Recibido, {name}.",
-        text: "Te respondo hoy si es día hábil, o el siguiente. También te mandé un correo con una copia.",
+        text: "Te respondo hoy si es día hábil, o el siguiente.",
+        replied: "También te mandé un correo de confirmación.",
         invite: "¿Quieres avanzar más rápido? Escoge un horario para platicar 20 minutos.",
         book: "Agendar 20 minutos",
         back: "Volver a servicios",
@@ -540,7 +543,6 @@ export const es: DeepString<Messages> = {
       subject: "Recibí tu idea, {name}",
       greeting: "Hola, {name}. Gracias por escribirme. Leo cada mensaje yo mismo y te respondo hoy si es día hábil, o el siguiente.",
       booking: "Si prefieres platicar, escoge un horario para una llamada de 20 minutos: {link}",
-      idea: "Esto es lo que me mandaste:",
       signature: "Ezequiel Rangel\nezerangel.com",
     },
     booked: {

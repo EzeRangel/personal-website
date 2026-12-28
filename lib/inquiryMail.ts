@@ -2,6 +2,7 @@ import { site } from "@/config/site";
 import { services } from "@/config/services";
 import { format, getMessages, type Locale } from "@/lib/i18n";
 import type { Inquiry } from "@/lib/inquiry";
+import { allowAutoReply } from "@/lib/inquiryLimits";
 
 // Sends the two emails of a /services request: the request to hey@ezerangel.com and the
 // auto-reply to the visitor, in the page's language.
@@ -42,7 +43,13 @@ function oneLine(value: string): string {
   return value.replace(/[\r\n]+/g, " ").trim();
 }
 
-export async function deliverInquiry({ inquiry, locale, utm }: { inquiry: Inquiry; locale: Locale; utm: Record<string, string> }) {
+// The auto-reply goes to an address nobody has verified, so it never carries the visitor's message,
+// and it isn't sent when the name could be a link or an advert.
+function isPlainName(name: string): boolean {
+  return /^[\p{L}\p{M}'’.\- ]{1,60}$/u.test(name) && !/\.\S/.test(name);
+}
+
+export async function deliverInquiry({ inquiry, locale, utm }: { inquiry: Inquiry; locale: Locale; utm: Record<string, string> }): Promise<{ replied: boolean }> {
   const copy = getMessages(locale).services;
   const en = getMessages("en").services;
   const name = oneLine(inquiry.name);
@@ -74,18 +81,18 @@ export async function deliverInquiry({ inquiry, locale, utm }: { inquiry: Inquir
       format(reply.greeting, { name }),
       ...(services.bookingUrl ? ["", format(reply.booking, { link: services.bookingUrl })] : []),
       "",
-      reply.idea,
-      inquiry.idea,
-      "",
       reply.signature,
     ].join("\n"),
   };
 
   // The request matters most: if it fails, the visitor sees the error and writes by email.
   await send(request);
+  if (!isPlainName(name) || !allowAutoReply()) return { replied: false };
   try {
     await send(autoReply);
+    return { replied: true };
   } catch (error) {
     console.error("services form: auto-reply failed", error);
+    return { replied: false };
   }
 }

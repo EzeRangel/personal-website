@@ -242,12 +242,12 @@ export const en = {
     // Privacy notice (/privacy). DRAFT, not reviewed by a lawyer. Source: "Arquitectura y copy de las páginas internas".
     seoTitle: "Privacy · Ezequiel Rangel",
     description:
-      "What ezerangel.com collects and why: Google Analytics only if you give consent, and your email only to reply when you write to me. Nothing else.",
+      "What ezerangel.com collects and why: Google Analytics only if you give consent, and the details you send me only to reply.",
     kicker: "Privacy",
     title: "Privacy notice.",
     lead: "What this site collects, why, and how to change your mind. Short on purpose.",
     facts: {
-      updated: { label: "Updated", value: "Nov 27, 2026" },
+      updated: { label: "Updated", value: "Dec 28, 2026" },
       appliesTo: { label: "Applies to", value: "ezerangel.com" },
       contact: { label: "Contact" },
     },
@@ -263,9 +263,11 @@ export const en = {
       collect: {
         title: "What I collect",
         text: [
-          "Nothing about you, unless you accept analytics. Vercel, which hosts the site, sees basic technical data from every visit (see below).",
+          "Nothing about you, unless you write to me or accept analytics. Vercel, which hosts the site, sees basic technical data from every visit (see below).",
           "If you accept, Google Analytics 4 records which pages you visit, how you got here, your device and browser, and your approximate location. I use it to see which pages get read. I don’t sell this data.",
-          "If you write to me, I keep your email and message only to reply.",
+          "If you email me, I keep your address and message only to reply.",
+          "If you use the Services form, I receive your name, email, idea, budget, the offer you chose and the page language. If you came from a campaign link, I also receive its tags (utm). I use this only to reply. Your IP address is used for a few minutes to stop repeated submissions.",
+          "If you book a call, I receive the details you enter when booking.",
         ],
       },
       cookies: {
@@ -282,6 +284,7 @@ export const en = {
         title: "Who else processes it",
         text: [
           "Google processes the analytics data. Vercel hosts the site and processes technical data from each visit to serve the pages.",
+          "Resend sends the emails from the Services form. Zoho hosts my email. Cal.com processes your booking details if you book a call.",
         ],
       },
       rights: {
@@ -311,7 +314,7 @@ export const en = {
       title: { before: "Your first ", emphasis: "web or mobile app", after: ", in real users’ hands in weeks." },
       lead: "I build it for founders without a technical team: one senior engineer from idea to launch. Fixed price, paid in stages.",
       cta: "Tell me what you want to build",
-      note: "Free 20-minute call · Same-day reply",
+      note: "Free 20-minute call · Same-business-day reply",
       prices: "See prices ↓",
     },
     socialProof: {
@@ -411,8 +414,7 @@ export const en = {
           pitch:
             "Launch is when the feedback starts. I stay month to month to fix what users trip on and to update the app when Apple or Google change their rules.",
           price: "From {price} USD/month",
-          // PENDING: cancellation terms.
-          priceNote: "Month to month. [CANCELLATION TERMS]",
+          priceNote: "Month to month. Cancel anytime, with notice before the next month.",
           groups: [
             {
               title: "",
@@ -535,7 +537,8 @@ export const en = {
       serverError: "It didn’t go through. Write to me at {email} and I’ll reply just the same.",
       success: {
         title: "Got it, {name}.",
-        text: "I’ll reply today if it’s a business day, or on the next one. I also sent you an email with a copy.",
+        text: "I’ll reply today if it’s a business day, or on the next one.",
+        replied: "I also sent you a confirmation email.",
         invite: "Want to move faster? Pick a time for a 20-minute call.",
         book: "Book 20 minutes",
         back: "Back to services",
@@ -546,7 +549,6 @@ export const en = {
       subject: "Got your idea, {name}",
       greeting: "Hi {name}, thanks for writing. I read every message myself and I’ll reply today if it’s a business day, or on the next one.",
       booking: "If you’d rather talk, pick a time for a 20-minute call: {link}",
-      idea: "Here’s what you sent me:",
       signature: "Ezequiel Rangel\nezerangel.com",
     },
     booked: {
