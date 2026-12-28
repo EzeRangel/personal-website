@@ -499,7 +499,7 @@ export const es: DeepString<Messages> = {
     form: {
       ariaLabel: "Cuéntame de tu proyecto",
       offerLine: { chosen: "Te interesa:", change: "Cambiar", none: "¿No sabes qué necesitas? Está bien.", select: "Oferta", notSure: "Todavía no sé" },
-      honeypot: "Sitio web",
+      honeypot: "Deja este campo vacío",
       name: { label: "Nombre", missing: "Escribe tu nombre." },
       email: {
         label: "Correo",
@@ -533,17 +533,10 @@ export const es: DeepString<Messages> = {
       success: {
         title: "Recibido, {name}.",
         text: "Te respondo hoy si es día hábil, o el siguiente.",
-        replied: "También te mandé un correo de confirmación.",
         invite: "¿Quieres avanzar más rápido? Escoge un horario para platicar 20 minutos.",
         book: "Agendar 20 minutos",
         back: "Volver a servicios",
       },
-    },
-    autoReply: {
-      subject: "Recibí tu idea, {name}",
-      greeting: "Hola, {name}. Gracias por escribirme. Leo cada mensaje yo mismo y te respondo hoy si es día hábil, o el siguiente.",
-      booking: "Si prefieres platicar, escoge un horario para una llamada de 20 minutos: {link}",
-      signature: "Ezequiel Rangel\nezerangel.com",
     },
     booked: {
       seoTitle: "Nos vemos pronto · Ezequiel Rangel",

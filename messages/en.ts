@@ -504,7 +504,7 @@ export const en = {
     form: {
       ariaLabel: "Tell me about your project",
       offerLine: { chosen: "You’re interested in:", change: "Change", none: "Not sure what you need? That’s fine.", select: "Offer", notSure: "Not sure yet" },
-      honeypot: "Website",
+      honeypot: "Leave this field empty",
       name: { label: "Name", missing: "Write your name." },
       email: {
         label: "Email",
@@ -538,18 +538,10 @@ export const en = {
       success: {
         title: "Got it, {name}.",
         text: "I’ll reply today if it’s a business day, or on the next one.",
-        replied: "I also sent you a confirmation email.",
         invite: "Want to move faster? Pick a time for a 20-minute call.",
         book: "Book 20 minutes",
         back: "Back to services",
       },
-    },
-    // Auto-reply sent from hey@ezerangel.com as soon as a request arrives. Plain text.
-    autoReply: {
-      subject: "Got your idea, {name}",
-      greeting: "Hi {name}, thanks for writing. I read every message myself and I’ll reply today if it’s a business day, or on the next one.",
-      booking: "If you’d rather talk, pick a time for a 20-minute call: {link}",
-      signature: "Ezequiel Rangel\nezerangel.com",
     },
     booked: {
       seoTitle: "See you soon · Ezequiel Rangel",

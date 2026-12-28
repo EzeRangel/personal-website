@@ -60,7 +60,6 @@ export function InquiryForm({
     posted?.result.status === "ok" ? "done" : posted?.result.status === "fail" ? "fail" : "idle",
   );
   const [sentName, setSentName] = useState(posted?.values.name.trim() ?? "");
-  const [replied, setReplied] = useState(posted?.result.status === "ok" && posted.result.replied);
   const [utm, setUtm] = useState<Record<string, string>>({});
   const [, startTransition] = useTransition();
   const started = useRef(false);
@@ -145,7 +144,6 @@ export function InquiryForm({
         if (result.status === "ok") {
           track("form_submit", { offer_id: offer, budget_range: values.budget, locale });
           setSentName(values.name.trim());
-          setReplied(result.replied);
           setStatus("done");
         } else if (result.status === "invalid") {
           const fields = fieldOrder.filter((field) => result.errors[field]);
@@ -171,7 +169,7 @@ export function InquiryForm({
         <h3 ref={doneRef} tabIndex={-1} autoFocus={posted !== null}>
           {format(copy.success.title, { name: sentName })}
         </h3>
-        <p className="er-body">{replied ? `${copy.success.text} ${copy.success.replied}` : copy.success.text}</p>
+        <p className="er-body">{copy.success.text}</p>
         <div className="sv-done__invite">
           {bookingUrl && (
             <>
@@ -260,7 +258,17 @@ export function InquiryForm({
       <div className="sv-hp" aria-hidden="true">
         <label>
           {copy.honeypot}
-          <input type="text" name="website" tabIndex={-1} autoComplete="off" />
+          {/* Name and label that autofill doesn't recognise; the data attributes are for password managers. */}
+          <input
+            type="text"
+            name="er_check"
+            tabIndex={-1}
+            autoComplete="off"
+            data-1p-ignore
+            data-bwignore
+            data-lpignore="true"
+            data-form-type="other"
+          />
         </label>
       </div>
 

@@ -1,19 +1,19 @@
 import { site } from "@/config/site";
-import { services } from "@/config/services";
-import { format, getMessages, type Locale } from "@/lib/i18n";
+import { getMessages, type Locale } from "@/lib/i18n";
 import type { Inquiry } from "@/lib/inquiry";
-import { allowAutoReply } from "@/lib/inquiryLimits";
 
-// Sends the two emails of a /services request: the request to hey@ezerangel.com and the
-// auto-reply to the visitor, in the page's language.
+// Sends a /services request to hey@ezerangel.com. The visitor gets no email: the form itself confirms.
 //
-// PENDING: the email provider isn't decided yet. This sends through Resend's HTTP API when
-// RESEND_API_KEY is set (no SDK needed); to switch providers, replace `send` only.
-// Without a key: in development the emails are printed to the server log and the form succeeds;
+// This sends through Resend's HTTP API when RESEND_API_KEY is set (no SDK needed); to switch
+// providers, replace `send` only.
+// Without a key: in development the email is printed to the server log and the form succeeds;
 // in production the form shows its error message, which points to the email address.
 // The phone notification (reply in under an hour) should hang off the same request.
 
 type Mail = { to: string; subject: string; text: string; replyTo?: string };
+
+// Resend only sends from its verified domain, updates.ezerangel.com. Replies go to `replyTo`.
+const defaultFrom = `${site.name} <hey@updates.ezerangel.com>`;
 
 async function send(mail: Mail): Promise<void> {
   const apiKey = process.env.RESEND_API_KEY;
@@ -28,7 +28,7 @@ async function send(mail: Mail): Promise<void> {
     method: "POST",
     headers: { authorization: `Bearer ${apiKey}`, "content-type": "application/json" },
     body: JSON.stringify({
-      from: process.env.INQUIRY_FROM ?? `${site.name} <${site.email}>`,
+      from: process.env.INQUIRY_FROM ?? defaultFrom,
       to: [mail.to],
       subject: mail.subject,
       text: mail.text,
@@ -43,14 +43,17 @@ function oneLine(value: string): string {
   return value.replace(/[\r\n]+/g, " ").trim();
 }
 
-// The auto-reply goes to an address nobody has verified, so it never carries the visitor's message,
-// and it isn't sent when the name could be a link or an advert.
-function isPlainName(name: string): boolean {
-  return /^[\p{L}\p{M}'’.\- ]{1,60}$/u.test(name) && !/\.\S/.test(name);
-}
-
-export async function deliverInquiry({ inquiry, locale, utm }: { inquiry: Inquiry; locale: Locale; utm: Record<string, string> }): Promise<{ replied: boolean }> {
-  const copy = getMessages(locale).services;
+export async function deliverInquiry({
+  inquiry,
+  locale,
+  utm,
+  suspicious,
+}: {
+  inquiry: Inquiry;
+  locale: Locale;
+  utm: Record<string, string>;
+  suspicious: boolean; // the hidden honeypot field came filled
+}): Promise<void> {
   const en = getMessages("en").services;
   const name = oneLine(inquiry.name);
   const offer = inquiry.offer === "none" ? "none" : `${inquiry.offer} (${en.offers.items[inquiry.offer].name})`;
@@ -59,7 +62,7 @@ export async function deliverInquiry({ inquiry, locale, utm }: { inquiry: Inquir
   const request: Mail = {
     to: site.email,
     replyTo: inquiry.email,
-    subject: oneLine(`/services · ${name} · ${inquiry.offer} · ${inquiry.budget}`),
+    subject: oneLine(`${suspicious ? "[posible spam] " : ""}/services · ${name} · ${inquiry.offer} · ${inquiry.budget}`),
     text: [
       `Name: ${name}`,
       `Email: ${inquiry.email}`,
@@ -72,27 +75,5 @@ export async function deliverInquiry({ inquiry, locale, utm }: { inquiry: Inquir
     ].join("\n"),
   };
 
-  const reply = copy.autoReply;
-  const autoReply: Mail = {
-    to: inquiry.email,
-    replyTo: site.email,
-    subject: oneLine(format(reply.subject, { name })),
-    text: [
-      format(reply.greeting, { name }),
-      ...(services.bookingUrl ? ["", format(reply.booking, { link: services.bookingUrl })] : []),
-      "",
-      reply.signature,
-    ].join("\n"),
-  };
-
-  // The request matters most: if it fails, the visitor sees the error and writes by email.
   await send(request);
-  if (!isPlainName(name) || !allowAutoReply()) return { replied: false };
-  try {
-    await send(autoReply);
-    return { replied: true };
-  } catch (error) {
-    console.error("services form: auto-reply failed", error);
-    return { replied: false };
-  }
 }

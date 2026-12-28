@@ -8,7 +8,7 @@ import { isOfferChoice, type OfferChoice } from "@/config/services";
 import { isLocale } from "@/lib/i18n";
 
 export type InquiryResult =
-  | { status: "ok"; replied: boolean } // replied: the auto-reply went out
+  | { status: "ok" }
   | { status: "invalid"; errors: FieldErrors }
   | { status: "fail"; reason: "server" | "limit" };
 
@@ -33,9 +33,6 @@ function inquiryValues(formData: FormData): InquiryValues {
 
 // Validates again on the server: the client checks are for the visitor, these are the real ones.
 export async function sendInquiry(formData: FormData): Promise<InquiryResult> {
-  // Honeypot: a filled "website" field is a bot. Answer as if it worked and send nothing.
-  if (text(formData, "website").trim() !== "") return { status: "ok", replied: true };
-
   const values = inquiryValues(formData);
   const inquiry = parseInquiry(values, text(formData, "offer"));
   if (!inquiry) return { status: "invalid", errors: validate(values) };
@@ -50,9 +47,12 @@ export async function sendInquiry(formData: FormData): Promise<InquiryResult> {
     utmKeys.map((key) => [key, text(formData, key).slice(0, 200)] as const).filter(([, value]) => value !== ""),
   );
 
+  // Honeypot: usually a bot, but autofill can fill it too. The request is marked, never dropped.
+  const suspicious = text(formData, "er_check").trim() !== "";
+
   try {
-    const { replied } = await deliverInquiry({ inquiry, locale, utm });
-    return { status: "ok", replied };
+    await deliverInquiry({ inquiry, locale, utm, suspicious });
+    return { status: "ok" };
   } catch (error) {
     console.error("services form: delivery failed", error);
     return { status: "fail", reason: "server" };
