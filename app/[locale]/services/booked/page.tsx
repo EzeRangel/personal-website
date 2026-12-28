@@ -13,7 +13,8 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/services
   return pageMetadata({ locale, path: "/services/booked", title: copy.seoTitle, description: copy.text, noindex: true });
 }
 
-// Where Cal.com sends the visitor after booking the 20-minute call. noindex, not in the sitemap.
+// Confirmation after booking the 20-minute call. Not linked yet: redirecting from Cal.com needs its
+// Teams plan. noindex, not in the sitemap.
 export default async function BookedPage({ params }: PageProps<"/[locale]/services/booked">) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();

@@ -38,8 +38,11 @@ export type BudgetRange = (typeof budgetRanges)[number];
 export const services = {
   // Launch clients: 3 spots at 10% off. Set `launchSpotsOpen: false` when they're taken.
   launchSpotsOpen: true,
-  // Cal.com 20-minute call. PENDING: Ezequiel to provide it. Empty = booking links are hidden.
-  bookingUrl: process.env.NEXT_PUBLIC_BOOKING_URL ?? "",
+  // Cal.com 20-minute call, one event per language. Empty = booking links are hidden.
+  bookingUrl: {
+    en: "https://cal.com/ezerangel/call",
+    es: "https://cal.com/ezerangel/llamada",
+  },
   // People using Fiscalio in the beta. Only a real number; null = the line isn't shown.
   fiscalioBetaUsers: null as number | null,
   // Real testimonials only: name, role and a link to the public recommendation.

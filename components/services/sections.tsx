@@ -386,9 +386,9 @@ export function ServicesContact({
             </h2>
             <p className="er-lead">{copy.text}</p>
             <div className="sv-contact__alts">
-              {services.bookingUrl && (
+              {services.bookingUrl[locale] && (
                 <div className="sv-contact__alt">
-                  <a className="sv-textlink" href={services.bookingUrl} data-track="booking_click" data-track-location="contact">
+                  <a className="sv-textlink" href={services.bookingUrl[locale]} data-track="booking_click" data-track-location="contact">
                     {copy.book}
                   </a>
                 </div>
@@ -426,7 +426,7 @@ export function ServicesContact({
               offerNames={offerNames}
               email={site.email}
               privacyHref={localePath(locale, "/privacy")}
-              bookingUrl={services.bookingUrl}
+              bookingUrl={services.bookingUrl[locale]}
             />
           </div>
         </div>
