@@ -11,7 +11,7 @@ export const en = {
   },
   global: {
     skipToContent: "Skip to content",
-    nav: { work: "Work", writing: "Writing", about: "About", contact: "Contact" },
+    nav: { work: "Work", services: "Services", writing: "Writing", about: "About", contact: "Contact" },
     navLabel: "Main",
     menu: { open: "Menu", close: "Close" },
     theme: { label: "Theme", system: "System", light: "Light", dark: "Dark" },
@@ -242,12 +242,12 @@ export const en = {
     // Privacy notice (/privacy). DRAFT, not reviewed by a lawyer. Source: "Arquitectura y copy de las páginas internas".
     seoTitle: "Privacy · Ezequiel Rangel",
     description:
-      "What ezerangel.com collects and why: Google Analytics only if you give consent, and your email only to reply when you write to me. Nothing else.",
+      "What ezerangel.com collects and why: Google Analytics only if you give consent, and the details you send me only to reply.",
     kicker: "Privacy",
     title: "Privacy notice.",
     lead: "What this site collects, why, and how to change your mind. Short on purpose.",
     facts: {
-      updated: { label: "Updated", value: "Nov 27, 2026" },
+      updated: { label: "Updated", value: "Dec 28, 2026" },
       appliesTo: { label: "Applies to", value: "ezerangel.com" },
       contact: { label: "Contact" },
     },
@@ -263,9 +263,11 @@ export const en = {
       collect: {
         title: "What I collect",
         text: [
-          "Nothing about you, unless you accept analytics. Vercel, which hosts the site, sees basic technical data from every visit (see below).",
+          "Nothing about you, unless you write to me or accept analytics. Vercel, which hosts the site, sees basic technical data from every visit (see below).",
           "If you accept, Google Analytics 4 records which pages you visit, how you got here, your device and browser, and your approximate location. I use it to see which pages get read. I don’t sell this data.",
-          "If you write to me, I keep your email and message only to reply.",
+          "If you email me, I keep your address and message only to reply.",
+          "If you use the Services form, I receive your name, email, idea, budget, the offer you chose and the page language. If you came from a campaign link, I also receive its tags (utm). I use this only to reply. Your IP address is used for a few minutes to stop repeated submissions.",
+          "If you book a call, I receive the details you enter when booking.",
         ],
       },
       cookies: {
@@ -282,6 +284,7 @@ export const en = {
         title: "Who else processes it",
         text: [
           "Google processes the analytics data. Vercel hosts the site and processes technical data from each visit to serve the pages.",
+          "Resend sends the emails from the Services form. Zoho hosts my email. Cal.com processes your booking details if you book a call.",
         ],
       },
       rights: {
@@ -296,6 +299,256 @@ export const en = {
         title: "Changes",
         text: ["If this notice changes, the date at the top changes too."],
       },
+    },
+  },
+  services: {
+    // /services. Source: "ezerangel.com — /services: arquitectura, copy y medición v1" (Dec 3, 2026).
+    // Prices, ids and timelines live in config/services.ts; {price} is filled from there.
+    seoTitle: "App development at a fixed price · Ezequiel Rangel",
+    description:
+      "I build first versions of web and mobile apps for founders without a tech team. Fixed price, paid in stages, live in weeks. From $250 USD.",
+    ogTitle: "Your first version, in real users’ hands in weeks.",
+    ogLabel: "SERVICES · EN",
+    hero: {
+      // Render emphasis in Instrument Serif italic. The block cursor goes right after the period.
+      title: { before: "Your first ", emphasis: "web or mobile app", after: ", in real users’ hands in weeks." },
+      lead: "I build it for founders without a technical team: one senior engineer from idea to launch. Fixed price, paid in stages.",
+      cta: "Tell me what you want to build",
+      note: "Free 20-minute call · Same-business-day reply",
+      prices: "See prices ↓",
+    },
+    socialProof: {
+      label: "In their words",
+      translated: "Translated from Spanish",
+    },
+    nextStep: {
+      title: "Know what to build first.",
+      text: "$250, one week. You get what to build first, what it costs and how long it takes, in writing — fully credited if I build your first version.",
+      cta: "Start with the diagnosis",
+      offers: "See all four offers ↓",
+    },
+    offers: {
+      label: "Services",
+      title: "Start small. Grow when it works.",
+      lead: "Every offer has a fixed price and a timeline. Most projects start with the diagnosis: it costs little and sets the price for everything else.",
+      includes: "Includes",
+      items: {
+        diagnosis: {
+          name: "First-version diagnosis",
+          result: "Know what to build first, what it costs and how long it takes.",
+          pitch:
+            "You bring the idea or the half-built prototype. I turn it into a scope you can budget and a fixed price to build it. If we go on to build it, the fee comes off the first version.",
+          price: "{price} USD",
+          priceNote: "Fully credited if you hire me for the first version.",
+          groups: [
+            {
+              title: "",
+              items: [
+                "Scope: what goes in first and what stays out.",
+                "Product and technical risks, and how to lower them.",
+                "A plan in stages.",
+                "A fixed price and timeline to build it.",
+                "All in writing, yours to use with me or anyone else.",
+              ],
+            },
+          ],
+          requirement: "",
+          timeline: "1 week",
+          cta: "Start with the diagnosis",
+        },
+        launch: {
+          name: "Ship what you already built",
+          result: "You built something. I’ll get it to real users.",
+          pitch:
+            "You already built it; it just needs to reach users. I deploy it on your own accounts, handle App Store and Google Play review, and deal with rejections until it’s live.",
+          price: "{price} USD per launch",
+          priceNote: "A web app is one launch. Each store is one launch.",
+          groups: [
+            {
+              title: "Web app",
+              items: [
+                "Deployed to production on your own accounts.",
+                "Your domain connected, with HTTPS.",
+                "No infrastructure yet? I’ll recommend one that fits your product.",
+              ],
+            },
+            {
+              title: "App Store and Google Play",
+              items: [
+                "A signed build, ready for review.",
+                "Your store listing, set up.",
+                "Submission, and I handle rejections until the app is live.",
+              ],
+            },
+          ],
+          requirement: "Everything runs on your accounts. Hosting and developer fees are paid by you, directly to each provider.",
+          timeline: "1–2 weeks",
+          cta: "Launch what I built",
+        },
+        first_version: {
+          name: "First version",
+          result: "A web or mobile product that real people can use.",
+          pitch:
+            "The first version is the shortest app someone would pay to use. We cut what doesn’t prove the idea, and I build the rest in stages you can try every week.",
+          price: "From {price} USD",
+          priceNote: "Fixed price, set in the diagnosis.",
+          groups: [
+            {
+              title: "",
+              items: [
+                "Design and build, end to end.",
+                "Web or mobile.",
+                "Delivered and paid in stages.",
+                "Progress you can try every week.",
+                "The code and the accounts are yours.",
+              ],
+            },
+          ],
+          requirement: "",
+          timeline: "4–8 weeks",
+          cta: "Build my first version",
+        },
+        support: {
+          name: "Ongoing support",
+          result: "Keep improving it with what your users tell you.",
+          pitch:
+            "Launch is when the feedback starts. I stay month to month to fix what users trip on and to update the app when Apple or Google change their rules.",
+          price: "From {price} USD/month",
+          priceNote: "Month to month. Cancel anytime, with notice before the next month.",
+          groups: [
+            {
+              title: "",
+              items: ["8 hours a month for improvements and support.", "Updates when Apple or Google change their rules."],
+            },
+          ],
+          requirement: "",
+          timeline: "Monthly",
+          cta: "Ask about support",
+        },
+      },
+      pricesNote: "Prices in US dollars. Paid by bank transfer: Payoneer from abroad, SPEI or CoDi in Mexico.",
+      launchClients: {
+        title: "3 spots at 10% off.",
+        text: "I’m taking my first clients under this offer. In return, I ask for a case study and a public testimonial if you’re happy with the result.",
+        closed: "Launch spots are taken. Regular prices apply.",
+      },
+      notSure: "Not sure which one fits? Start with the diagnosis →",
+    },
+    proof: {
+      label: "Proof",
+      title: "Products I built end to end.",
+      lead: "I don’t just build for clients. I build my own products, and I put them in front of real users.",
+      betaUsers: "{count} people using it in the beta.",
+      allWork: "All work",
+    },
+    next: {
+      label: "What happens next",
+      title: "Three steps, and you’ll know the price.",
+      steps: [
+        "I reply the same business day. You’ll get questions, not a sales pitch.",
+        "We talk for 20 minutes. It’s free, and you can book it right after you write.",
+        "You get a proposal with a fixed price. For new ideas, it starts with the diagnosis.",
+      ],
+    },
+    faq: {
+      label: "Questions",
+      title: "Before you write.",
+      items: [
+        {
+          q: "I don’t know exactly what I need. Can I still write?",
+          a: "Yes. That’s what the diagnosis is for. You bring the problem; we decide together what to build first.",
+        },
+        {
+          q: "Is the 20-minute call free?",
+          a: "Yes. The call is to understand your idea. The diagnosis is the paid step, and it’s credited if we keep going.",
+        },
+        {
+          q: "Who owns the code?",
+          a: "You do. The code, the repository, the hosting and the store accounts are in your name from day one. You pay their costs directly to each provider, so your product never depends on me to stay online.",
+        },
+        {
+          q: "How do I pay?",
+          a: "The diagnosis is paid upfront. The first version is paid in stages, as each one is delivered. Everything is by bank transfer: Payoneer from abroad, SPEI or CoDi in Mexico.",
+        },
+        {
+          q: "What if something runs late?",
+          a: "I tell you as soon as I know, with the reason and a new date. A delay on my side doesn’t change the fixed price.",
+        },
+        {
+          q: "What if the project changes halfway?",
+          a: "It will, a little. Small changes fit in the current stage. Bigger ones become a new stage with its own price.",
+        },
+        {
+          q: "Can you work with code I already have?",
+          a: "Yes. Before proposing a rewrite, I check what can be kept. Building on top of it is usually faster.",
+        },
+        {
+          q: "Do you work with clients outside Mexico?",
+          a: "Yes. I work in English and Spanish, and I bill in US dollars.",
+        },
+        {
+          q: "Do you use AI to build?",
+          a: "Yes. Agents help me build faster. Every decision and every line that ships is reviewed by me.",
+        },
+        { q: "Will you sign an NDA?", a: "Yes, before you tell me the details." },
+      ],
+    },
+    contact: {
+      label: "Contact",
+      title: "Tell me what you want to build.",
+      text: "Four fields, two minutes. I reply the same business day.",
+      book: "Rather talk first? Book 20 minutes →",
+      writeTo: "Or write to me:",
+      recruit: { text: "Hiring for your team? Write to me directly, or ", link: "read more about me →" },
+    },
+    form: {
+      ariaLabel: "Tell me about your project",
+      offerLine: { chosen: "You’re interested in:", change: "Change", none: "Not sure what you need? That’s fine.", select: "Offer", notSure: "Not sure yet" },
+      honeypot: "Leave this field empty",
+      name: { label: "Name", missing: "Write your name." },
+      email: {
+        label: "Email",
+        help: "I’ll reply here.",
+        missing: "Write your email so I can reply.",
+        invalid: "That email doesn’t look right. Check it.",
+      },
+      idea: {
+        label: "What do you want to build?",
+        help: "Two or three lines are enough: who it’s for and what problem it solves.",
+        missing: "Tell me a bit more about your idea.",
+      },
+      budget: {
+        label: "Budget",
+        help: "A rough range is fine.",
+        missing: "Pick a range, even a rough one.",
+        options: {
+          lt_1k: "Under $1,000 USD",
+          "1k_3k": "$1,000–3,000 USD",
+          "3k_8k": "$3,000–8,000 USD",
+          gt_8k: "More than $8,000 USD",
+          unsure: "I don’t know yet",
+        },
+      },
+      submit: "Send my idea",
+      sending: "Sending…",
+      privacy: "I only use this to reply to you.",
+      privacyLink: "Privacy",
+      summary: { one: "Check 1 field before sending.", other: "Check {count} fields before sending." },
+      serverError: "It didn’t go through. Write to me at {email} and I’ll reply just the same.",
+      success: {
+        title: "Got it, {name}.",
+        text: "I’ll reply today if it’s a business day, or on the next one.",
+        invite: "Want to move faster? Pick a time for a 20-minute call.",
+        book: "Book 20 minutes",
+        back: "Back to services",
+      },
+    },
+    booked: {
+      seoTitle: "See you soon · Ezequiel Rangel",
+      kicker: "Services · Booked",
+      title: "See you soon.",
+      text: "The invite is in your email. If something comes up, you can move it from there.",
+      next: "While you wait: see how Fiscalio was built →",
     },
   },
   notFound: {

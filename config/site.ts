@@ -17,5 +17,6 @@ export const site = {
   locales: ["en", "es"] as const,
   defaultLocale: "en" as const,
   // GA4 measurement ID — PLACEHOLDER: Ezequiel must provide it. Read from env, never hard-code.
-  gaMeasurementId: process.env.NEXT_PUBLIC_GA_ID ?? "",
+  // GA4 only loads in production builds; `next dev` never sends hits.
+  gaMeasurementId: process.env.NODE_ENV === "production" ? (process.env.NEXT_PUBLIC_GA_ID ?? "") : "",
 } as const;

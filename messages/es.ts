@@ -14,7 +14,7 @@ export const es: DeepString<Messages> = {
   },
   global: {
     skipToContent: "Saltar al contenido",
-    nav: { work: "Trabajo", writing: "Escritos", about: "Sobre mí", contact: "Contacto" },
+    nav: { work: "Trabajo", services: "Servicios", writing: "Escritos", about: "Sobre mí", contact: "Contacto" },
     navLabel: "Principal",
     menu: { open: "Menú", close: "Cerrar" },
     theme: { label: "Tema", system: "Sistema", light: "Claro", dark: "Oscuro" },
@@ -236,12 +236,12 @@ export const es: DeepString<Messages> = {
     // BORRADOR, sin revisión legal.
     seoTitle: "Privacidad · Ezequiel Rangel",
     description:
-      "Qué datos recoge ezerangel.com y para qué: Google Analytics solo con tu consentimiento y tu correo solo para responderte cuando me escribes. Nada más.",
+      "Qué datos recoge ezerangel.com y para qué: Google Analytics solo con tu consentimiento y los datos que me mandas solo para responderte.",
     kicker: "Privacidad",
     title: "Aviso de privacidad.",
     lead: "Qué recoge este sitio, para qué y cómo cambiar de opinión. Corto a propósito.",
     facts: {
-      updated: { label: "Actualizado", value: "27 nov 2026" },
+      updated: { label: "Actualizado", value: "28 dic 2026" },
       appliesTo: { label: "Aplica a", value: "ezerangel.com" },
       contact: { label: "Contacto" },
     },
@@ -257,9 +257,11 @@ export const es: DeepString<Messages> = {
       collect: {
         title: "Qué recojo",
         text: [
-          "Nada sobre ti, salvo que aceptes la analítica. Vercel, que aloja el sitio, ve datos técnicos básicos de cada visita (más abajo).",
+          "Nada sobre ti, salvo que me escribas o aceptes la analítica. Vercel, que aloja el sitio, ve datos técnicos básicos de cada visita (más abajo).",
           "Si aceptas, Google Analytics 4 registra qué páginas visitas, cómo llegaste, tu dispositivo y navegador, y tu ubicación aproximada. Lo uso para saber qué páginas se leen. No vendo estos datos.",
-          "Si me escribes, guardo tu correo y tu mensaje solo para responderte.",
+          "Si me escribes por correo, guardo tu correo y tu mensaje solo para responderte.",
+          "Si usas el formulario de Servicios, recibo tu nombre, tu correo, tu idea, tu presupuesto, la oferta que elegiste y el idioma de la página. Si llegaste desde un enlace de campaña, también recibo sus etiquetas (utm). Lo uso solo para responderte. Tu dirección IP se usa unos minutos para frenar envíos repetidos.",
+          "Si agendas una llamada, recibo los datos que escribes al reservar.",
         ],
       },
       cookies: {
@@ -276,6 +278,7 @@ export const es: DeepString<Messages> = {
         title: "Quién más los procesa",
         text: [
           "Google procesa los datos de analítica. Vercel aloja el sitio y procesa datos técnicos de cada visita para servir las páginas.",
+          "Resend envía los correos del formulario de Servicios. Zoho aloja mi correo. Cal.com procesa los datos de tu reserva si agendas una llamada.",
         ],
       },
       rights: {
@@ -290,6 +293,257 @@ export const es: DeepString<Messages> = {
         title: "Cambios",
         text: ["Si este aviso cambia, la fecha de arriba también cambia."],
       },
+    },
+  },
+  services: {
+    // /es/services. Fuente: "ezerangel.com — /services: arquitectura, copy y medición v1" (3 dic 2026).
+    // Precios, ids y plazos viven en config/services.ts; {price} se llena desde ahí.
+    seoTitle: "Desarrollo de apps a precio fijo · Ezequiel Rangel",
+    description:
+      "Construyo la primera versión de tu app web o móvil, a precio fijo y lista para usuarios reales. Para fundadores sin equipo técnico. Desde $250 USD.",
+    ogTitle: "Tu primera versión, en manos de usuarios reales en semanas.",
+    ogLabel: "SERVICIOS · ES",
+    hero: {
+      // La énfasis va en itálica Instrument Serif. El cursor de bloque va justo después del punto.
+      title: { before: "Tu primera ", emphasis: "app web o móvil", after: ", en manos de usuarios reales en semanas." },
+      lead: "La construyo para fundadores sin equipo técnico: un ingeniero sénior de la idea al lanzamiento. Precio fijo, pagado por etapas.",
+      cta: "Cuéntame qué quieres construir",
+      note: "Llamada gratis de 20 min · Respondo el mismo día hábil",
+      prices: "Ver precios ↓",
+    },
+    socialProof: {
+      label: "En sus palabras",
+      translated: "Traducido del español",
+    },
+    nextStep: {
+      title: "Descubre qué construir primero.",
+      text: "$250 y una semana. Te llevas qué construir primero, cuánto cuesta y cuánto tarda, por escrito, y te lo acredito si construyo tu primera versión.",
+      cta: "Empezar con el diagnóstico",
+      offers: "Ver las cuatro ofertas ↓",
+    },
+    offers: {
+      label: "Servicios",
+      title: "Empieza chico. Crece cuando funcione.",
+      lead: "Cada oferta tiene precio fijo y plazo. Casi todos los proyectos empiezan con el diagnóstico: cuesta poco y define el precio de todo lo demás.",
+      includes: "Incluye",
+      items: {
+        diagnosis: {
+          name: "Diagnóstico de primera versión",
+          result: "Sabrás qué construir primero, cuánto cuesta y cuánto tarda.",
+          pitch:
+            "Tú traes la idea o el prototipo a medias. Yo lo convierto en un alcance que puedes presupuestar y en un precio fijo para construirlo. Si seguimos, el diagnóstico se descuenta de la primera versión.",
+          price: "{price} USD",
+          priceNote: "Se descuenta completo si después contratas la primera versión.",
+          groups: [
+            {
+              title: "",
+              items: [
+                "Alcance: qué entra primero y qué se queda fuera.",
+                "Riesgos de producto y técnicos, y cómo bajarlos.",
+                "Un plan por etapas.",
+                "Precio fijo y plazo para construirla.",
+                "Todo por escrito, para usarlo conmigo o con quien tú quieras.",
+              ],
+            },
+          ],
+          requirement: "",
+          timeline: "1 semana",
+          cta: "Empezar con el diagnóstico",
+        },
+        launch: {
+          name: "Lanza lo que ya construiste",
+          result: "Tienes algo hecho. Te lo dejo en manos de usuarios reales.",
+          pitch:
+            "Ya lo construiste; solo falta que llegue a usuarios. Lo despliego en tus propias cuentas, llevo la revisión de App Store y Google Play y resuelvo los rechazos hasta que esté publicado.",
+          price: "{price} USD por lanzamiento",
+          priceNote: "Una web app es un lanzamiento. Cada store es un lanzamiento.",
+          groups: [
+            {
+              title: "Web app",
+              items: [
+                "Desplegada a producción en tus propias cuentas.",
+                "Tu dominio conectado y con HTTPS.",
+                "¿Todavía no tienes infraestructura? Te recomiendo la que le conviene a tu producto.",
+              ],
+            },
+            {
+              title: "App Store y Google Play",
+              items: [
+                "Build firmada y lista para revisión.",
+                "Ficha de la tienda configurada.",
+                "Envío a revisión, y me encargo de los rechazos hasta que la app esté publicada.",
+              ],
+            },
+          ],
+          requirement: "Todo vive en tus cuentas. El hosting y las cuotas de desarrollador los pagas tú, directo a cada proveedor.",
+          timeline: "1 a 2 semanas",
+          cta: "Lanzar lo que construí",
+        },
+        first_version: {
+          name: "Primera versión",
+          result: "Un producto web o móvil que gente real puede usar.",
+          pitch:
+            "La primera versión es la app más corta que alguien pagaría por usar. Recortamos lo que no prueba la idea y construyo el resto en etapas que puedes probar cada semana.",
+          price: "Desde {price} USD",
+          priceNote: "Precio fijo, definido en el diagnóstico.",
+          groups: [
+            {
+              title: "",
+              items: [
+                "Diseño y construcción de punta a punta.",
+                "Web o móvil.",
+                "Se entrega y se paga por etapas.",
+                "Avances que puedes probar cada semana.",
+                "El código y las cuentas son tuyos.",
+              ],
+            },
+          ],
+          requirement: "",
+          timeline: "4 a 8 semanas",
+          cta: "Construir mi primera versión",
+        },
+        support: {
+          name: "Mantenimiento",
+          result: "Sigue mejorándola con lo que te dicen tus usuarios.",
+          pitch:
+            "El lanzamiento es cuando empiezan los comentarios. Sigo mes a mes para arreglar lo que estorba a tus usuarios y actualizar la app cuando Apple o Google cambian sus reglas.",
+          price: "Desde {price} USD/mes",
+          priceNote: "Mes a mes. Cancela cuando quieras, con aviso antes del siguiente mes.",
+          groups: [
+            {
+              title: "",
+              items: ["8 horas al mes para mejoras y soporte.", "Actualizaciones cuando Apple o Google cambian sus reglas."],
+            },
+          ],
+          requirement: "",
+          timeline: "Mensual",
+          cta: "Preguntar por el mantenimiento",
+        },
+      },
+      pricesNote:
+        "Precios en dólares. Si necesitas factura en México, se suma el IVA. Pagas por transferencia: SPEI o CoDi en México, Payoneer desde el extranjero.",
+      launchClients: {
+        title: "3 lugares con 10% de descuento.",
+        text: "Estoy tomando a mis primeros clientes con esta oferta. A cambio, te pido un caso de estudio y un testimonio público si quedas contento.",
+        closed: "Los lugares de lanzamiento ya se tomaron. Aplican los precios normales.",
+      },
+      notSure: "¿No sabes cuál te conviene? Empieza por el diagnóstico →",
+    },
+    proof: {
+      label: "Pruebas",
+      title: "Productos que construí de punta a punta.",
+      lead: "No solo construyo para clientes. Construyo productos propios y los pongo frente a usuarios reales.",
+      betaUsers: "{count} personas lo usan en la beta.",
+      allWork: "Todo el trabajo",
+    },
+    next: {
+      label: "Qué pasa después",
+      title: "Tres pasos y sabrás el precio.",
+      steps: [
+        "Te respondo el mismo día hábil. Vas a recibir preguntas, no un discurso de venta.",
+        "Platicamos 20 minutos. No cuesta, y puedes agendarlo en cuanto me escribes.",
+        "Recibes una propuesta con precio fijo. Si la idea es nueva, empieza con el diagnóstico.",
+      ],
+    },
+    faq: {
+      label: "Preguntas",
+      title: "Antes de escribirme.",
+      items: [
+        {
+          q: "No sé exactamente qué necesito. ¿Puedo escribirte igual?",
+          a: "Sí. Para eso existe el diagnóstico. Tú traes el problema y juntos decidimos qué construir primero.",
+        },
+        {
+          q: "¿La llamada de 20 minutos cuesta?",
+          a: "No. La llamada es para entender tu idea. El diagnóstico es el paso pagado, y se descuenta si seguimos.",
+        },
+        {
+          q: "¿De quién es el código?",
+          a: "Tuyo. El código, el repositorio, el hosting y las cuentas de las stores están a tu nombre desde el primer día. Sus costos los pagas directo a cada proveedor, así tu producto nunca depende de mí para seguir en línea.",
+        },
+        {
+          q: "¿Cómo se paga?",
+          a: "El diagnóstico se paga por adelantado. La primera versión se paga por etapas, conforme se entrega cada una. Todo es por transferencia: SPEI o CoDi en México, Payoneer desde el extranjero.",
+        },
+        {
+          q: "¿Qué pasa si algo se retrasa?",
+          a: "Te aviso en cuanto lo sé, con la causa y la nueva fecha. Un retraso de mi lado no cambia el precio fijo.",
+        },
+        {
+          q: "¿Y si el proyecto cambia a medio camino?",
+          a: "Va a cambiar un poco. Los cambios chicos caben en la etapa actual. Los grandes se vuelven una etapa nueva con su propio precio.",
+        },
+        {
+          q: "¿Puedes trabajar con el código que ya tengo?",
+          a: "Sí. Antes de proponer reescribir, reviso qué se puede aprovechar. Construir encima suele ser más rápido.",
+        },
+        {
+          q: "¿Trabajas con clientes fuera de México?",
+          a: "Sí. Trabajo en inglés y en español, y cobro en dólares.",
+        },
+        {
+          q: "¿Usas IA para construir?",
+          a: "Sí. Los agentes me ayudan a construir más rápido. Cada decisión y cada línea que se publica la reviso yo.",
+        },
+        { q: "¿Firmas un acuerdo de confidencialidad?", a: "Sí, antes de que me cuentes los detalles." },
+      ],
+    },
+    contact: {
+      label: "Contacto",
+      title: "Cuéntame qué quieres construir.",
+      text: "Cuatro campos, dos minutos. Te respondo el mismo día hábil.",
+      book: "¿Prefieres hablar primero? Agenda 20 minutos →",
+      writeTo: "O escríbeme:",
+      recruit: { text: "¿Es para un puesto en tu equipo? Escríbeme directo, o ", link: "conoce más de mí →" },
+    },
+    form: {
+      ariaLabel: "Cuéntame de tu proyecto",
+      offerLine: { chosen: "Te interesa:", change: "Cambiar", none: "¿No sabes qué necesitas? Está bien.", select: "Oferta", notSure: "Todavía no sé" },
+      honeypot: "Deja este campo vacío",
+      name: { label: "Nombre", missing: "Escribe tu nombre." },
+      email: {
+        label: "Correo",
+        help: "Aquí te respondo.",
+        missing: "Escribe tu correo para poder responderte.",
+        invalid: "Ese correo no parece válido. Revísalo.",
+      },
+      idea: {
+        label: "¿Qué quieres construir?",
+        help: "Con dos o tres líneas basta: para quién es y qué problema resuelve.",
+        missing: "Cuéntame un poco más de tu idea.",
+      },
+      budget: {
+        label: "Presupuesto",
+        help: "Un rango aproximado está bien.",
+        missing: "Elige un rango, aunque sea aproximado.",
+        options: {
+          lt_1k: "Menos de $1,000 USD",
+          "1k_3k": "$1,000 a $3,000 USD",
+          "3k_8k": "$3,000 a $8,000 USD",
+          gt_8k: "Más de $8,000 USD",
+          unsure: "Todavía no lo sé",
+        },
+      },
+      submit: "Enviar mi idea",
+      sending: "Enviando…",
+      privacy: "Solo uso estos datos para responderte.",
+      privacyLink: "Privacidad",
+      summary: { one: "Revisa 1 campo antes de enviar.", other: "Revisa {count} campos antes de enviar." },
+      serverError: "No se envió. Escríbeme a {email} y te respondo igual.",
+      success: {
+        title: "Recibido, {name}.",
+        text: "Te respondo hoy si es día hábil, o el siguiente.",
+        invite: "¿Quieres avanzar más rápido? Escoge un horario para platicar 20 minutos.",
+        book: "Agendar 20 minutos",
+        back: "Volver a servicios",
+      },
+    },
+    booked: {
+      seoTitle: "Nos vemos pronto · Ezequiel Rangel",
+      kicker: "Servicios · Agendado",
+      title: "Nos vemos pronto.",
+      text: "La invitación está en tu correo. Si surge algo, desde ahí la puedes mover.",
+      next: "Mientras tanto: mira cómo se construyó Fiscalio →",
     },
   },
   notFound: {
